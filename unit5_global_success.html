@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 5: Food and Drink — Global Success 7 (50 Câu)</title>
+  <style>
+    :root {
+      --bg: #fdf8ef;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #ea580c;
+      --primary-hover: #c2410c;
+      --accent: #fef3c7;
+      --accent-text: #92400e;
+      --secondary: #dcfce7;
+      --secondary-text: #166534;
+      --sky: #e0f2fe;
+      --sky-text: #0369a1;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --border: #e5e0d5;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .container { width: 100%; max-width: 720px; }
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    h1 { font-size: 32px; font-weight: 900; margin-top: 12px; line-height: 1.2; }
+    .subtitle { color: var(--muted); margin-top: 8px; font-size: 15px; }
+    .rounds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+      text-align: left;
+    }
+    .round-box { padding: 14px; border-radius: 16px; }
+    .round-box.r1 { background: var(--secondary); color: var(--secondary-text); }
+    .round-box.r2 { background: var(--accent); color: var(--accent-text); }
+    .round-box.r3 { background: var(--sky); color: var(--sky-text); }
+    .round-box h3 { font-size: 13px; text-transform: uppercase; font-weight: 800; }
+    .round-box p { font-size: 14px; color: var(--text); font-weight: 700; margin-top: 4px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.15s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-outline { background: #fff; color: var(--text); border: 2px solid var(--border); padding: 10px 16px; font-size: 14px; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .round-label { font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--primary); }
+    .counter { font-size: 22px; font-weight: 900; }
+    .stats { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill { padding: 6px 12px; border-radius: 12px; font-size: 13px; font-weight: 800; }
+    .pill-score { background: var(--accent); color: var(--accent-text); }
+    .pill-ok { background: var(--success-bg); color: var(--success); }
+    .pill-err { background: var(--error-bg); color: var(--error); }
+    .progress-wrap { height: 12px; background: #ede7db; border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+    .progress-bar { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s ease; }
+    .word-card {
+      margin: 18px auto;
+      max-width: 340px;
+      padding: 26px 20px;
+      text-align: center;
+      border-radius: 20px;
+      border: 2px dashed var(--primary);
+      background: #fff7ed;
+      cursor: grab;
+    }
+    .word-card .en { font-size: 30px; font-weight: 900; }
+    .word-card .vi { font-size: 14px; color: var(--muted); margin-top: 6px; font-weight: 700; }
+    .baskets { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+    .basket {
+      border: 2px solid var(--border);
+      background: #faf7f2;
+      border-radius: 18px;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+    .basket:hover:not(:disabled), .basket.dragover {
+      border-color: var(--primary);
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+    .basket .b-title { font-size: 20px; font-weight: 900; }
+    .basket .b-sub { font-size: 13px; color: var(--muted); font-weight: 700; margin-top: 4px; }
+    .prompt-box {
+      background: #faf7f2;
+      border-radius: 18px;
+      padding: 18px;
+      font-size: 21px;
+      font-weight: 800;
+      margin-top: 14px;
+      line-height: 1.45;
+    }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #fff7ed; }
+    .opt-letter {
+      width: 30px; height: 30px; border-radius: 10px; background: #f3efe6;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0;
+    }
+    .opt-btn.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+    .opt-btn.wrong { border-color: var(--error); background: var(--error-bg); color: var(--error); }
+    .slots {
+      min-height: 76px;
+      border: 2px dashed var(--border);
+      background: #faf7f2;
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .bank { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip {
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      background: #fff;
+    }
+    .chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chip.used { opacity: 0.3; cursor: not-allowed; }
+    .feedback {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 2px solid;
+    }
+    .feedback.ok { background: var(--success-bg); border-color: var(--success); }
+    .feedback.err { background: var(--error-bg); border-color: var(--error); }
+    .feedback .f-title { font-weight: 900; font-size: 16px; }
+    .feedback.ok .f-title { color: var(--success); }
+    .feedback.err .f-title { color: var(--error); }
+    .feedback .f-detail { margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--text); }
+    .summary-score { font-size: 56px; font-weight: 900; color: var(--primary); margin: 8px 0; }
+    .hidden { display: none; }
+    @media (max-width: 560px) {
+      .baskets, .options-grid { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- START SCREEN -->
+    <div id="start-screen" class="card" style="text-align:center;">
+      <span class="badge">Tiếng Anh 7 • Global Success</span>
+      <h1>Unit 5: Food and Drink</h1>
+      <p class="subtitle">Trò chơi ôn tập trọn bộ 50 câu ngữ pháp &amp; từ vựng (2 điểm/câu — tối đa 100 điểm).</p>
+      <div class="rounds-grid">
+        <div class="round-box r1">
+          <h3>Vòng 1 • 20 câu</h3>
+          <p>Phân loại danh từ</p>
+        </div>
+        <div class="round-box r2">
+          <h3>Vòng 2 • 20 câu</h3>
+          <p>Điền từ trắc nghiệm</p>
+        </div>
+        <div class="round-box r3">
+          <h3>Vòng 3 • 10 câu</h3>
+          <p>Sắp xếp câu</p>
+        </div>
+      </div>
+      <div style="margin-top:26px;">
+        <button id="start-btn" class="btn btn-primary">Bắt đầu chơi ngay</button>
+      </div>
+    </div>
+
+    <!-- PLAY SCREEN -->
+    <div id="play-screen" class="hidden">
+      <div class="topbar">
+        <div>
+          <div id="round-label" class="round-label"></div>
+          <div id="question-counter" class="counter">Câu 1 / 50</div>
+        </div>
+        <div class="stats">
+          <span id="score-pill" class="pill pill-score">Điểm: 0/100</span>
+          <span id="ok-pill" class="pill pill-ok">Đúng: 0</span>
+          <span id="err-pill" class="pill pill-err">Sai: 0</span>
+          <button id="mute-btn" class="btn btn-outline">Âm thanh</button>
+        </div>
+      </div>
+      <div class="progress-wrap"><div id="progress-bar" class="progress-bar"></div></div>
+      <div id="question-card" class="card"></div>
+    </div>
+
+    <!-- SUMMARY SCREEN -->
+    <div id="summary-screen" class="card hidden" style="text-align:center;">
+      <span class="badge">Hoàn thành 50 / 50 câu</span>
+      <h1 id="rank-title"></h1>
+      <p id="rank-desc" class="subtitle"></p>
+      <div style="background:#faf7f2;border-radius:20px;padding:22px;margin-top:20px;">
+        <div style="font-size:14px;font-weight:800;color:var(--muted);">Tổng điểm của bạn</div>
+        <div id="final-score" class="summary-score">0 / 100</div>
+        <div style="display:flex;justify-content:center;gap:12px;margin-top:10px;">
+          <span id="final-ok" class="pill pill-ok"></span>
+          <span id="final-err" class="pill pill-err"></span>
+        </div>
+      </div>
+      <div style="margin-top:24px;">
+        <button id="replay-btn" class="btn btn-primary">Chơi lại (Play Again)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // VÒNG 1: PHÂN LOẠI DANH TỪ (20 CÂU)
+      { id: 1, round: 1, word: "spring roll", meaning: "nem rán / chả giò", answer: "countable", explain: "'spring roll' là danh từ đếm được (a spring roll, two spring rolls)." },
+      { id: 2, round: 1, word: "fish sauce", meaning: "nước mắm", answer: "uncountable", explain: "'fish sauce' là chất lỏng nên là danh từ không đếm được." },
+      { id: 3, round: 1, word: "omelette", meaning: "trứng rán", answer: "countable", explain: "'omelette' là danh từ đếm được (an omelette, two omelettes)." },
+      { id: 4, round: 1, word: "mineral water", meaning: "nước khoáng", answer: "uncountable", explain: "'mineral water' là chất lỏng nên không đếm trực tiếp được." },
+      { id: 5, round: 1, word: "pancake", meaning: "bánh kếp", answer: "countable", explain: "'pancake' là danh từ đếm được theo từng chiếc bánh." },
+      { id: 6, round: 1, word: "green tea", meaning: "trà xanh", answer: "uncountable", explain: "'green tea' là đồ uống/chất lỏng nên là danh từ không đếm được." },
+      { id: 7, round: 1, word: "apple pie", meaning: "bánh táo", answer: "countable", explain: "'apple pie' là danh từ đếm được theo từng chiếc bánh." },
+      { id: 8, round: 1, word: "butter", meaning: "bơ", answer: "uncountable", explain: "'butter' là thực phẩm dạng khối/chất mềm không đếm được." },
+      { id: 9, round: 1, word: "onion", meaning: "củ hành tây", answer: "countable", explain: "'onion' là danh từ đếm được (an onion, three onions)." },
+      { id: 10, round: 1, word: "cheese", meaning: "phô mai", answer: "uncountable", explain: "'cheese' là danh từ không đếm được (muốn đếm phải dùng 'a slice of cheese')." },
+      { id: 11, round: 1, word: "tomato", meaning: "quả cà chua", answer: "countable", explain: "'tomato' là danh từ đếm được (a tomato, five tomatoes)." },
+      { id: 12, round: 1, word: "flour", meaning: "bột mì", answer: "uncountable", explain: "'flour' ở dạng bột mịn nên là danh từ không đếm được." },
+      { id: 13, round: 1, word: "biscuit", meaning: "bánh quy", answer: "countable", explain: "'biscuit' là danh từ đếm được theo từng chiếc (a biscuit, ten biscuits)." },
+      { id: 14, round: 1, word: "sugar", meaning: "đường", answer: "uncountable", explain: "'sugar' ở dạng hạt nhỏ nên là danh từ không đếm được." },
+      { id: 15, round: 1, word: "bottle", meaning: "cái chai", answer: "countable", explain: "'bottle' là vật chứa đếm được (a bottle, two bottles)." },
+      { id: 16, round: 1, word: "salt", meaning: "muối", answer: "uncountable", explain: "'salt' là gia vị dạng hạt nhỏ nên không đếm được." },
+      { id: 17, round: 1, word: "bowl", meaning: "cái bát / tô", answer: "countable", explain: "'bowl' là đồ dùng đếm được (a bowl, four bowls)." },
+      { id: 18, round: 1, word: "winter melon juice", meaning: "nước bí đao", answer: "uncountable", explain: "'winter melon juice' là nước ép/chất lỏng nên không đếm được." },
+      { id: 19, round: 1, word: "slice", meaning: "lát / miếng cắt", answer: "countable", explain: "'slice' là đơn vị đếm được (a slice of toast, two slices)." },
+      { id: 20, round: 1, word: "broth", meaning: "nước dùng / nước lèo", answer: "uncountable", explain: "'broth' là chất lỏng dùng nấu phở/súp nên không đếm được." },
+
+      // VÒNG 2: ĐIỀN TỪ TRẮC NGHIỆM 4 ĐÁP ÁN (20 CÂU)
+      { id: 21, round: 2, prompt: "_____ sugar do you need to make lemonade?", options: ["How much", "How many", "Some", "A lot of"], answer: "How much", explain: "'sugar' không đếm được nên dùng 'How much' để hỏi số lượng." },
+      { id: 22, round: 2, prompt: "_____ spring rolls did your mum fry for dinner?", options: ["How many", "How much", "Lots of", "Some"], answer: "How many", explain: "'spring rolls' là danh từ đếm được số nhiều nên dùng 'How many'." },
+      { id: 23, round: 2, prompt: "There is _____ mineral water in the fridge.", options: ["some", "many", "a", "an"], answer: "some", explain: "'some' dùng trong câu khẳng định với danh từ không đếm được ('mineral water')." },
+      { id: 24, round: 2, prompt: "We need two _____ of milk to make these pancakes.", options: ["cartons", "slices", "bowls", "forks"], answer: "cartons", explain: "Sữa đóng hộp giấy dùng đơn vị 'carton' (two cartons of milk)." },
+      { id: 25, round: 2, prompt: "_____ beef do we need for the beef noodle soup?", options: ["How much", "How many", "Any", "Lots of"], answer: "How much", explain: "'beef' (thịt bò) là danh từ không đếm được nên dùng 'How much'." },
+      { id: 26, round: 2, prompt: "My sister eats _____ fried vegetables every day to stay healthy.", options: ["a lot of", "how many", "how much", "a"], answer: "a lot of", explain: "'a lot of' dùng với danh từ đếm được số nhiều ('fried vegetables') mang nghĩa 'nhiều'." },
+      { id: 27, round: 2, prompt: "_____ bottles of green tea are there on the table?", options: ["How many", "How much", "Some", "Lots of"], answer: "How many", explain: "'bottles' là danh từ đếm được số nhiều nên dùng 'How many'." },
+      { id: 28, round: 2, prompt: "Would you like _____ apple pie for a snack?", options: ["some", "many", "how many", "a few"], answer: "some", explain: "Trong lời mời lịch sự 'Would you like...?', ta dùng 'some'." },
+      { id: 29, round: 2, prompt: "Add two _____ of fish sauce to the eel soup broth.", options: ["tablespoons", "kilos", "litres", "fridges"], answer: "tablespoons", explain: "Nêm nước mắm vào súp lươn dùng đơn vị 'tablespoons' (muỗng canh)." },
+      { id: 30, round: 2, prompt: "_____ litres of winter melon juice did you order?", options: ["How many", "How much", "Some", "A lot of"], answer: "How many", explain: "'litres' là đơn vị đếm được số nhiều nên dùng 'How many'." },
+      { id: 31, round: 2, prompt: "There are _____ fresh tomatoes and onions in the kitchen.", options: ["lots of", "much", "a", "an"], answer: "lots of", explain: "'lots of' dùng trong câu khẳng định với danh từ đếm được số nhiều." },
+      { id: 32, round: 2, prompt: "_____ butter should I heat in the pan for this omelette?", options: ["How much", "How many", "Some", "Lots of"], answer: "How much", explain: "'butter' là danh từ không đếm được nên dùng 'How much'." },
+      { id: 33, round: 2, prompt: "I'd like a _____ of roast chicken and a bowl of sticky rice.", options: ["plate", "litre", "millilitre", "teaspoon"], answer: "plate", explain: "Gà quay dọn ra đĩa dùng 'a plate of roast chicken'." },
+      { id: 34, round: 2, prompt: "She put _____ salt and pepper into the pot to prepare the soup.", options: ["some", "many", "how much", "a"], answer: "some", explain: "'some' đi được với danh từ không đếm được ('salt and pepper') trong câu khẳng định." },
+      { id: 35, round: 2, prompt: "_____ grams of flour do you need for the pancake recipe?", options: ["How many", "How much", "A lot of", "Some"], answer: "How many", explain: "'grams' là đơn vị đo đếm được số nhiều nên dùng 'How many'." },
+      { id: 36, round: 2, prompt: "There isn't much pork left, so please buy _____ at the supermarket.", options: ["some", "many", "a", "few"], answer: "some", explain: "'some' dùng để chỉ một ít thịt lợn ('pork' - không đếm được) trong câu đề nghị." },
+      { id: 37, round: 2, prompt: "_____ orange juice does Nam drink every morning?", options: ["How much", "How many", "Lots of", "Some"], answer: "How much", explain: "'orange juice' là danh từ không đếm được nên dùng 'How much'." },
+      { id: 38, round: 2, prompt: "He put a _____ of cheese on his toast.", options: ["slice", "litre", "pot", "bottle"], answer: "slice", explain: "Một lát phô mai dùng 'a slice of cheese'." },
+      { id: 39, round: 2, prompt: "They serve _____ delicious seafood and fried tofu at this restaurant.", options: ["a lot of", "how much", "how many", "an"], answer: "a lot of", explain: "'a lot of' dùng với danh từ không đếm được ('seafood', 'fried tofu') mang nghĩa 'rất nhiều'." },
+      { id: 40, round: 2, prompt: "_____ cans of lemonade are in the fridge?", options: ["How many", "How much", "Some", "A lot of"], answer: "How many", explain: "'cans' (lon) là danh từ đếm được số nhiều nên dùng 'How many'." },
+
+      // VÒNG 3: SẮP XẾP TỪ THÀNH CÂU ĐÚNG (10 CÂU)
+      { id: 41, round: 3, hint: "Hỏi cần bao nhiêu bột mì cho món bánh kếp", correctSentence: "How much flour do we need for the pancake?", words: ["flour", "How", "need", "do", "much", "the", "we", "for", "pancake?"], explain: "Cấu trúc: How much + danh từ không đếm được (flour) + do we need...?" },
+      { id: 42, round: 3, hint: "Hỏi có bao nhiêu chai nước khoáng", correctSentence: "How many bottles of mineral water are there?", words: ["bottles", "How", "water", "many", "are", "of", "there?", "mineral"], explain: "Cấu trúc: How many + danh từ đếm được số nhiều (bottles of mineral water) + are there?" },
+      { id: 43, round: 3, hint: "Có rất nhiều thịt bò trong tủ lạnh", correctSentence: "There is a lot of beef in the fridge.", words: ["beef", "There", "lot", "is", "of", "a", "fridge.", "in", "the"], explain: "'beef' không đếm được nên dùng 'There is a lot of beef'." },
+      { id: 44, round: 3, hint: "Mời ai đó uống một ít trà xanh", correctSentence: "Would you like some green tea?", words: ["tea?", "Would", "some", "you", "green", "like"], explain: "Câu mời lịch sự: Would you like + some + danh từ?" },
+      { id: 45, round: 3, hint: "Chúng ta cần một ít hành tây và cà chua cho món súp", correctSentence: "We need some onions and tomatoes for the soup.", words: ["some", "We", "tomatoes", "need", "and", "onions", "soup.", "for", "the"], explain: "'some' đi với danh từ đếm được số nhiều (onions and tomatoes) trong câu khẳng định." },
+      { id: 46, round: 3, hint: "Hỏi bạn đã gọi bao nhiêu cái nem rán", correctSentence: "How many spring rolls did you order?", words: ["rolls", "How", "you", "many", "did", "spring", "order?"], explain: "'spring rolls' đếm được số nhiều nên dùng 'How many'." },
+      { id: 47, round: 3, hint: "Cô ấy uống rất nhiều nước cam mỗi ngày", correctSentence: "She drinks lots of orange juice every day.", words: ["lots", "She", "juice", "drinks", "of", "orange", "day.", "every"], explain: "'lots of' đi với danh từ không đếm được ('orange juice') mang nghĩa 'rất nhiều'." },
+      { id: 48, round: 3, hint: "Hỏi tôi nên thêm bao nhiêu nước mắm vào nước dùng", correctSentence: "How much fish sauce should I add to the broth?", words: ["sauce", "How", "I", "much", "should", "fish", "to", "add", "broth?", "the"], explain: "'fish sauce' không đếm được nên dùng 'How much'." },
+      { id: 49, round: 3, hint: "Có rất nhiều bánh quy trên đĩa", correctSentence: "There are a lot of biscuits on the plate.", words: ["a", "There", "biscuits", "are", "of", "lot", "plate.", "on", "the"], explain: "'biscuits' đếm được số nhiều nên dùng 'There are a lot of biscuits'." },
+      { id: 50, round: 3, hint: "Hãy đun nóng một ít bơ trong nồi", correctSentence: "Please heat some butter in the pot.", words: ["butter", "Please", "in", "heat", "some", "pot.", "the"], explain: "Câu mệnh lệnh lịch sự: Please + V (heat) + some + danh từ không đếm được (butter)." }
+    ];
+
+    const ROUND_TITLES = {
+      1: "Vòng 1: Phân loại danh từ (Countable / Uncountable)",
+      2: "Vòng 2: Điền từ trắc nghiệm (some / a lot of / How much / How many)",
+      3: "Vòng 3: Sắp xếp từ thành câu đúng"
+    };
+    const PRAISES = ["Tuyệt vời!", "Chính xác!", "Xuất sắc quá!", "Làm tốt lắm!", "Chuẩn không cần chỉnh!"];
+
+    let idx = 0, score = 0, ok = 0, err = 0, answered = false, muted = false;
+    let selectedIndices = [];
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (muted) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const notes = type === "correct" ? [523.25, 659.25, 783.99] : type === "wrong" ? [260, 210] : [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((f, i) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = type === "wrong" ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(f, now + i * 0.09);
+          g.gain.setValueAtTime(0.14, now + i * 0.09);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.22);
+          osc.connect(g); g.connect(audioCtx.destination);
+          osc.start(now + i * 0.09); osc.stop(now + i * 0.09 + 0.24);
+        });
+      } catch (e) {}
+    }
+
+    const startScreen = document.getElementById("start-screen");
+    const playScreen = document.getElementById("play-screen");
+    const summaryScreen = document.getElementById("summary-screen");
+    const qCard = document.getElementById("question-card");
+
+    document.getElementById("start-btn").onclick = startGame;
+    document.getElementById("replay-btn").onclick = startGame;
+    document.getElementById("mute-btn").onclick = function () {
+      muted = !muted;
+      this.textContent = muted ? "Tắt tiếng" : "Âm thanh";
+    };
+
+    function startGame() {
+      idx = 0; score = 0; ok = 0; err = 0; answered = false; selectedIndices = [];
+      startScreen.classList.add("hidden");
+      summaryScreen.classList.add("hidden");
+      playScreen.classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function updateHeader() {
+      const q = QUESTIONS[idx];
+      document.getElementById("round-label").textContent = ROUND_TITLES[q.round];
+      document.getElementById("question-counter").textContent = `Câu ${idx + 1} / ${QUESTIONS.length}`;
+      document.getElementById("score-pill").textContent = `Điểm: ${score}/100`;
+      document.getElementById("ok-pill").textContent = `Đúng: ${ok}`;
+      document.getElementById("err-pill").textContent = `Sai: ${err}`;
+      const pct = Math.round(((idx + (answered ? 1 : 0)) / QUESTIONS.length) * 100);
+      document.getElementById("progress-bar").style.width = pct + "%";
+    }
+
+    function renderQuestion() {
+      answered = false;
+      selectedIndices = [];
+      updateHeader();
+      const q = QUESTIONS[idx];
+
+      if (q.round === 1) {
+        qCard.innerHTML = `
+          <div style="font-size:14px;font-weight:700;color:var(--muted);">Kéo thả thẻ từ hoặc bấm chọn giỏ phù hợp:</div>
+          <div id="drag-word" class="word-card" draggable="true">
+            <div class="en">${q.word}</div>
+            <div id="word-vi" class="vi hidden">(${q.meaning})</div>
+          </div>
+          <div class="baskets">
+            <button class="basket" data-type="countable">
+              <div class="b-title">Countable</div>
+              <div class="b-sub">Danh từ đếm được</div>
+            </button>
+            <button class="basket" data-type="uncountable">
+              <div class="b-title">Uncountable</div>
+              <div class="b-sub">Danh từ không đếm được</div>
+            </button>
+          </div>
+          <div id="fb-slot"></div>
+        `;
+        const dragEl = document.getElementById("drag-word");
+        dragEl.addEventListener("dragstart", (e) => e.dataTransfer.setData("text/plain", q.word));
+        qCard.querySelectorAll(".basket").forEach((b) => {
+          b.onclick = () => checkRound1(b.dataset.type);
+          b.addEventListener("dragover", (e) => { e.preventDefault(); b.classList.add("dragover"); });
+          b.addEventListener("dragleave", () => b.classList.remove("dragover"));
+          b.addEventListener("drop", (e) => { e.preventDefault(); b.classList.remove("dragover"); checkRound1(b.dataset.type); });
+        });
+      } else if (q.round === 2) {
+        const letters = ["A", "B", "C", "D"];
+        qCard.innerHTML = `
+          <div style="font-size:14px;font-weight:700;color:var(--muted);">Chọn đáp án đúng nhất để điền vào chỗ trống:</div>
+          <div class="prompt-box">${q.prompt}</div>
+          <div class="options-grid">
+            ${q.options.map((opt, i) => `
+              <button class="opt-btn" data-opt="${opt.replace(/"/g, "&quot;")}">
+                <span class="opt-letter">${letters[i]}</span><span>${opt}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div id="fb-slot"></div>
+        `;
+        qCard.querySelectorAll(".opt-btn").forEach((btn) => {
+          btn.onclick = () => checkRound2(btn.dataset.opt, btn);
+        });
+      } else {
+        qCard.innerHTML = `
+          <div style="font-size:14px;font-weight:700;color:var(--muted);">Bấm chọn các từ bên dưới theo đúng thứ tự:</div>
+          <div style="font-size:14px;font-weight:800;color:var(--primary);margin-top:6px;">Gợi ý: ${q.hint}</div>
+          <div id="r3-slots" class="slots"><span style="color:var(--muted);font-size:14px;">Câu của bạn sẽ hiện ở đây...</span></div>
+          <div id="r3-bank" class="bank"></div>
+          <div id="r3-actions" style="display:flex;gap:10px;margin-top:16px;">
+            <button id="r3-reset" class="btn btn-outline">Xóa làm lại</button>
+            <button id="r3-check" class="btn btn-primary" disabled>Kiểm tra câu</button>
+          </div>
+          <div id="fb-slot"></div>
+        `;
+        renderRound3Chips();
+        document.getElementById("r3-reset").onclick = () => { selectedIndices = []; renderRound3Chips(); };
+        document.getElementById("r3-check").onclick = checkRound3;
+      }
+    }
+
+    function renderRound3Chips() {
+      const q = QUESTIONS[idx];
+      const slotsEl = document.getElementById("r3-slots");
+      const bankEl = document.getElementById("r3-bank");
+      const checkBtn = document.getElementById("r3-check");
+
+      if (selectedIndices.length === 0) {
+        slotsEl.innerHTML = `<span style="color:var(--muted);font-size:14px;">Câu của bạn sẽ hiện ở đây...</span>`;
+      } else {
+        slotsEl.innerHTML = "";
+        selectedIndices.forEach((wIdx, pos) => {
+          const b = document.createElement("button");
+          b.className = "chip selected";
+          b.textContent = q.words[wIdx];
+          b.disabled = answered;
+          b.onclick = () => { selectedIndices.splice(pos, 1); renderRound3Chips(); };
+          slotsEl.appendChild(b);
+        });
+      }
+
+      bankEl.innerHTML = "";
+      q.words.forEach((w, wIdx) => {
+        const used = selectedIndices.includes(wIdx);
+        const b = document.createElement("button");
+        b.className = "chip" + (used ? " used" : "");
+        b.textContent = w;
+        b.disabled = answered || used;
+        b.onclick = () => { selectedIndices.push(wIdx); renderRound3Chips(); };
+        bankEl.appendChild(b);
+      });
+
+      if (checkBtn) checkBtn.disabled = answered || selectedIndices.length !== q.words.length;
+    }
+
+    function showFeedback(isCorrect, detail) {
+      answered = true;
+      if (isCorrect) { score += 2; ok += 1; playSound("correct"); }
+      else { err += 1; playSound("wrong"); }
+      updateHeader();
+      const title = isCorrect ? `${PRAISES[idx % PRAISES.length]} (+2 điểm)` : "Chưa chính xác rồi!";
+      const nextLabel = idx + 1 >= QUESTIONS.length ? "Xem kết quả tổng kết" : "Câu tiếp theo →";
+      document.getElementById("fb-slot").innerHTML = `
+        <div class="feedback ${isCorrect ? "ok" : "err"}">
+          <div class="f-title">${title}</div>
+          <div class="f-detail">${detail}</div>
+          <button id="next-btn" class="btn btn-primary" style="margin-top:14px;padding:10px 22px;font-size:14px;">${nextLabel}</button>
+        </div>
+      `;
+      document.getElementById("next-btn").onclick = () => {
+        if (idx + 1 >= QUESTIONS.length) showSummary();
+        else { idx += 1; renderQuestion(); }
+      };
+    }
+
+    function checkRound1(choice) {
+      if (answered) return;
+      const q = QUESTIONS[idx];
+      document.getElementById("word-vi").classList.remove("hidden");
+      qCard.querySelectorAll(".basket").forEach((b) => (b.disabled = true));
+      const label = q.answer === "countable" ? "Countable (Đếm được)" : "Uncountable (Không đếm được)";
+      showFeedback(choice === q.answer, `${q.word} (${q.meaning}) → ${label}. ${q.explain}`);
+    }
+
+    function checkRound2(choice, clickedBtn) {
+      if (answered) return;
+      const q = QUESTIONS[idx];
+      qCard.querySelectorAll(".opt-btn").forEach((b) => {
+        b.disabled = true;
+        if (b.dataset.opt === q.answer) b.classList.add("correct");
+        else if (b === clickedBtn) b.classList.add("wrong");
+      });
+      const isCorrect = choice === q.answer;
+      showFeedback(isCorrect, isCorrect ? q.explain : `Đáp án đúng là "${q.answer}". ${q.explain}`);
+    }
+
+    function checkRound3() {
+      if (answered) return;
+      const q = QUESTIONS[idx];
+      const built = selectedIndices.map((i) => q.words[i]).join(" ");
+      const isCorrect = built === q.correctSentence;
+      document.getElementById("r3-actions").classList.add("hidden");
+      showFeedback(isCorrect, isCorrect ? q.explain : `Câu đúng: "${q.correctSentence}". ${q.explain}`);
+      renderRound3Chips();
+    }
+
+    function showSummary() {
+      playSound("finish");
+      playScreen.classList.add("hidden");
+      summaryScreen.classList.remove("hidden");
+      let label = "Cần ôn tập thêm", desc = "Đừng nản nhé! Chơi lại một vòng nữa bạn sẽ nhớ ngay thôi.";
+      if (score >= 90) { label = "Bậc thầy Unit 5"; desc = "Bạn nắm cực chắc ngữ pháp và từ vựng Food and Drink!"; }
+      else if (score >= 76) { label = "Đầu bếp cừ khôi"; desc = "Kết quả rất tốt! Chỉ còn vài lỗi nhỏ thôi."; }
+      else if (score >= 56) { label = "Học sinh chăm chỉ"; desc = "Khá ổn rồi, ôn lại vài câu sai để đạt điểm tối đa nhé!"; }
+      document.getElementById("rank-title").textContent = label;
+      document.getElementById("rank-desc").textContent = desc;
+      document.getElementById("final-score").textContent = `${score} / 100`;
+      document.getElementById("final-ok").textContent = `Đúng: ${ok} / 50`;
+      document.getElementById("final-err").textContent = `Sai: ${err} / 50`;
+    }
+  </script>
+</body>
+</html>
